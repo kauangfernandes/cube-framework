@@ -1,17 +1,18 @@
 <?php
     namespace Bootstrap;
 
-    use Bootstrap\Addons\Autoload;
-
     class Kernel {
-        public static function run():array {
+        public static function run() {
             require_once __DIR__ . '/config.php';
             require_once __DIR__ . '/addons/autoload.php';
 
-            return [
-                \Bootstrap\Addons\Autoload::run(),
-                \Bootstrap\Addons\PhpEnv::run(__DIR_BASE__, '.env'),
-            ];
+            
+            \Bootstrap\Addons\Autoload::run();
+            \Bootstrap\Addons\PhpEnv::run(__DIR_BASE__, '.env');
+            \Bootstrap\Http\Route::run();
+
+            
+            return null;
         }
     }
 ?>
